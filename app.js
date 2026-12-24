@@ -146,3 +146,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('ar
 search.oninput=()=>{if(page==='接入设置')page='全部作品';render()};
 run(null,async()=>{});
 setInterval(()=>{if((session||folder)&&!modal.open&&!document.hidden)run(null,async()=>{})},8000)
+const cloudEntry=document.createElement('script');cloudEntry.src='cloud.js';document.head.append(cloudEntry);
