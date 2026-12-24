@@ -4,6 +4,7 @@ publicKey='sb_publishable_28hFDZyh59ZCYAGTyx5uJQ_oKvnak-d';
 const oldRender=render, oldSettings=settings;
 render=function(){
  oldRender();
+ if(page==='工作台'&&matchMedia('(max-width:820px)').matches)$('title').textContent='赚100万';
  if(!session){
  $('account').innerHTML=icon('Cloud')+'云端登录';
  const area=document.querySelector('.usage');
@@ -36,5 +37,12 @@ document.addEventListener('click',e=>{
  })
 });
 modal.addEventListener('close',()=>{if(modal.querySelector('textarea[readonly]'))modal.replaceChildren()});
-if(location.search.includes('cloud=1'))account();
+const callback=new URLSearchParams(location.hash.slice(1));
+if(callback.has('access_token')||callback.has('error_description')){
+ history.replaceState(null,'',location.pathname+'?cloud=1');
+ account();
+ toast(callback.has('error_description')?'邮件链接过期或无效，请先尝试登录。':'邮箱验证已返回，请使用刚注册的邮箱和密码登录。');
+ for(const key of Array.from(callback.keys()))callback.delete(key);
+}else if(location.search.includes('cloud=1'))account();
 render();
+matchMedia('(max-width:820px)').addEventListener('change',render);

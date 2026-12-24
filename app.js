@@ -27,7 +27,7 @@ function card(r){return `<article class="card" data-act="open" data-id="${r.id}"
 function render(){
  const localMode=!session;
  $('title').textContent=page;$('account').innerHTML=icon(localMode?'HardDrive':'Cloud')+(localMode?'本机版':'云端');
- $('side').innerHTML=`<div class="brand"><i>${icon('Feather')}</i><b>拾集<small>MEDIA STUDIO</small></b></div>`+Object.entries(nav).map(([t,i],k)=>(k===2?'<small>内容管理</small>':k===8?'<div class="spacer"></div>':'')+btn('page',t,i,page===t?'active':'',t)).join('')+`<div class="usage"><b>${icon('HardDrive')}　${localMode?'本机作品':'云端作品'}</b><br>文件约 ${size(works().filter(r=>r.file||r.path).reduce((s,r)=>s+r.bytes,0))}<br>${localMode?'仅此浏览器可见':'视频优先保存链接'}</div>`;
+ $('side').innerHTML=`<div class="brand"><i>${icon('Feather')}</i><b>赚100万</b></div>`+Object.entries(nav).map(([t,i],k)=>(k===2?'<small>内容管理</small>':k===8?'<div class="spacer"></div>':'')+btn('page',t,i,page===t?'active':'',t)).join('')+`<div class="usage"><b>${icon('HardDrive')}　${localMode?'本机作品':'云端作品'}</b><br>文件约 ${size(works().filter(r=>r.file||r.path).reduce((s,r)=>s+r.bytes,0))}<br>${localMode?'仅此浏览器可见':'视频优先保存链接'}</div>`;
  const q=search.value.trim().toLowerCase(),list=records.filter(r=>[r.title,r.topic,r.body,r.prompt,r.agent].join(' ').toLowerCase().includes(q));
  let items=list.filter(r=>r.kind!=='任务'&&(!types.includes(page)||page===r.kind)&&(page!=='收藏'||r.favorite)&&(!topic||topic===r.topic)&&(status==='全部状态'||status===r.status)&&(filter==='全部'||r.kind===filter));
  const heading=`<div class="row"><h2>${esc(topic||page)}</h2><div class="tools">${page==='AI 任务'?taskButton:actButton}</div></div>`;
@@ -132,7 +132,7 @@ document.addEventListener('click',async e=>{
  case 'logout':run(b,async()=>{await api('/auth/v1/logout?scope=local','POST');session=null;clearMedia();records=[];modal.close();go('工作台')});break;
  case 'export':{
  const file=new Blob([JSON.stringify(records.map(({file,...r})=>r),null,2)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='拾集-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);break}
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='赚100万-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);break}
  case 'folder':run(b,async()=>{
  if(folder){folder=null;return}
  if(!window.showDirectoryPicker)throw Error('请使用电脑上的 Chrome 或 Edge');
@@ -146,4 +146,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('ar
 search.oninput=()=>{if(page==='接入设置')page='全部作品';render()};
 run(null,async()=>{});
 setInterval(()=>{if((session||folder)&&!modal.open&&!document.hidden)run(null,async()=>{})},8000)
-const cloudEntry=document.createElement('script');cloudEntry.src='cloud.js';document.head.append(cloudEntry);
+const cloudEntry=document.createElement('script');cloudEntry.src='cloud.js?v=red2';document.head.append(cloudEntry);
