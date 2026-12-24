@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>拾集 · 自媒体看板</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<aside id="side"></aside>
+<main>
+<header><button id="menu" data-act="menu" aria-label="菜单"></button><b id="title"></b><label class="search"><span id="glass"></span><input id="search" type="search" placeholder="搜索作品、提示词、任务" aria-label="搜索"></label><button data-act="sync" title="刷新" id="refresh"></button><button data-act="account" id="account"></button></header>
+<section id="view"></section>
+</main>
+<dialog id="modal"></dialog><div id="notice" role="status"></div>
+<script src="icons.js"></script><script src="store.js"></script><script src="app.js"></script>
+</body></html>
